@@ -1,12 +1,11 @@
 <script setup>
 import { RouterView } from 'vue-router'
+import AppHeader from './components/AppHeader.vue'
 </script>
 
 <template>
   <v-app>
-    <v-app-bar color="primary">
-      <v-app-bar-title>vue-pub</v-app-bar-title>
-    </v-app-bar>
+    <AppHeader />
 
     <v-main>
       <RouterView />
