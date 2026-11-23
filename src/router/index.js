@@ -28,6 +28,11 @@ const router = createRouter({
       name: 'board-detail',
       component: () => import('../views/BoardPostDetailView.vue'),
     },
+    {
+      path: '/test',
+      name: 'test',
+      component: () => import('../views/Test.vue'),
+    },
   ],
 })
 

@@ -1,0 +1,32 @@
+import hungerGame from '../assets/헝거게임.jpg'
+import chiikawa from '../assets/치이카와.jpg'
+import pol from '../assets/폴2.jpg'
+
+const movieData = [
+  {
+    title: '영화제목 1',
+    releaseYear: 2023,
+    genre: '액션',
+    textColor: 'color: blue',
+    likes: 0,
+    poster: hungerGame,
+  },
+  {
+    title: '영화제목 2',
+    releaseYear: 2022,
+    genre: '코미디',
+    textColor: 'color: green',
+    likes: 0,
+    poster: chiikawa,
+  },
+  {
+    title: '영화제목 3',
+    releaseYear: 2021,
+    genre: '드라마',
+    textColor: 'color: red',
+    likes: 0,
+    poster: pol,
+  },
+]
+
+export default movieData
