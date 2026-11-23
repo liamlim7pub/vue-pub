@@ -4,6 +4,7 @@ import pol from '../assets/폴2.jpg'
 
 const movieData = [
   {
+    id: 0,
     title: '영화제목 1',
     releaseYear: 2023,
     genre: '액션',
@@ -12,6 +13,7 @@ const movieData = [
     poster: hungerGame,
   },
   {
+    id: 1,
     title: '영화제목 2',
     releaseYear: 2022,
     genre: '코미디',
@@ -20,6 +22,7 @@ const movieData = [
     poster: chiikawa,
   },
   {
+    id: 2,
     title: '영화제목 3',
     releaseYear: 2021,
     genre: '드라마',

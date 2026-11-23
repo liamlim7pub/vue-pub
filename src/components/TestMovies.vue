@@ -1,6 +1,6 @@
 <template>
   <h1>영화정보</h1>
-  <div v-for="(movie, index) in movieData" :key="index" class="movie-info-container">
+  <div v-for="(movie) in movieData" :key="movie.id" class="movie-info-container">
     <figure class="movie-poster">
       <img :src="movie.poster" :alt="movie.title" />
     </figure>
@@ -8,8 +8,8 @@
       <h3 class="movie-title" :style="movie.textColor">{{ movie.title }}</h3>
       <p>개봉: {{ movie.releaseYear }}</p>
       <p>장르: {{ movie.genre }}</p>
-      <button @click="emit('increment-likes', index)">좋아요</button> <span>{{ movie.likes }}</span>
-      <p><button @click="emit('show-modal', index)">상세보기</button></p>
+      <button @click="emit('increment-likes', movie.id)">좋아요</button> <span>{{ movie.likes }}</span>
+      <p><button @click="emit('show-modal', movie.id)">상세보기</button></p>
     </div>
   </div>
 </template>
