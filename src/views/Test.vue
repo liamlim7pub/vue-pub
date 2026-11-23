@@ -1,6 +1,7 @@
 <template>
   <Navbar />
-  <Event :text="text" />
+  <Event :text="text[eventTextNum]" />
+  {{ eventTextNum }}
   <Searchbar
     :movie-data="movieDataTemp"
     @search-movie="handleSearch($event)"
@@ -55,8 +56,32 @@
         movieDataTemp: [...movieData],
         isModalVisible: false,
         selectedMovie: null,
-        text: '이벤트 테스트 2222',
+        text: [
+          '이벤트 테스트 1111',
+          '이벤트 테스트 2222',
+          '이벤트 테스트 3333',
+          '이벤트 테스트 4444',
+          '이벤트 테스트 5555',
+        ],
+        eventTextNum: 0,
+        intervalId: null,
       }
+    },
+    mounted() {
+      console.log('mounted');
+      // 1초마다 이벤트 텍스트를 변경
+      this.interval = setInterval(() => {
+        // this.eventTextNum = (this.eventTextNum + 1) % this.text.length
+        if (this.eventTextNum >= this.text.length - 1) {
+          this.eventTextNum = 0
+        } else {
+          this.eventTextNum += 1
+        }
+      }, 1000)
+    },
+    unmounted() {
+      console.log('unmounted');
+      clearInterval(this.interval)
     },
     methods: {
       // incrementLikes(id) {
@@ -87,7 +112,7 @@
       showAllMovies() {
         this.movieDataTemp = [...this.movieData]
       }
-    },
+    }
   }
 </script>
 

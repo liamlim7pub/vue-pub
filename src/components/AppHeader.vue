@@ -17,6 +17,7 @@ const route = useRoute()
 
       <v-btn :variant="route.name === 'home' ? 'tonal' : 'text'" to="/" exact> 홈 </v-btn>
       <v-btn :variant="route.name === 'board' ? 'tonal' : 'text'" to="/board"> 게시판 </v-btn>
+      <v-btn :variant="route.name === 'test' ? 'tonal' : 'text'" to="/test"> 테스트 </v-btn>
     </v-container>
   </v-app-bar>
 </template>
