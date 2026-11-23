@@ -1,5 +1,5 @@
 <template>
-  <div v-if="isModalVisible" class="modal">
+  <div v-if="isModalVisible && selectedMovie" class="modal">
     <div class="inner">
       <h3>상세정보</h3>
       <p>{{ selectedMovie.title }}</p>
@@ -24,9 +24,10 @@ defineProps({
     type: Boolean,
     required: true,
   },
+  // 부모가 아직 게시글을 선택하지 않은 초기 상태에서는 null을 허용한다.
   selectedMovie: {
     type: Object,
-    required: true,
+    default: null,
   },
 })
 </script>

@@ -6,40 +6,40 @@
 </template>
 
 <script setup>
-  defineOptions({
-    name: 'TestEvent',
-    data() {
-      return {
-        isVisible: true,
-      }
-    },
-  })
+import { ref } from 'vue'
 
-  defineProps({
-    text: {
-      type: String,
-      required: true,
-    },
-  })
+defineOptions({
+  name: 'TestEvent',
+})
+
+// defineOptions는 컴포넌트 옵션용이므로, 화면에서 바뀌는 상태는 ref로 관리한다.
+const isVisible = ref(true)
+
+defineProps({
+  text: {
+    type: String,
+    required: true,
+  },
+})
 </script>
 
 <style scoped>
-  .test-event {
-    display: none;
-    padding: 1rem;
-    margin-bottom: 2rem;
-    background-color: #f5f5f5;
-    button {
-      background-color: #007bff;
-      color: #fff;
-      border: none;
-      padding: 0.5rem 1rem;
-      cursor: pointer;
-    }
+.test-event {
+  display: none;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  background-color: #f5f5f5;
+  button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
   }
-  .show { 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+}
+.show {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 </style>
