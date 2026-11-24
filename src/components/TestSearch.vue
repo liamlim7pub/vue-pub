@@ -1,66 +1,85 @@
-<template lang="">
-  <div class="test-search">
-    <input 
-      type="text"
-      placeholder="검색어를 입력하세요"
-      @change="
-      $emit('search-movie', $event.target.value);
-        searchQuery = $event.target.value; 
-        $event.target.value = '';
-      "
+<template>
+  <v-form class="test-search" @submit.prevent="searchMovies">
+    <v-text-field
+      v-model="searchQuery"
+      class="test-search__input"
+      clearable
+      density="comfortable"
+      hide-details
+      label="영화 제목 검색"
+      placeholder="예: 영화제목 1"
+      prepend-inner-icon="mdi-magnify"
+      variant="outlined"
+      @click:clear="resetSearch"
     />
-    <button>검색</button>
-    <p>검색어: {{ searchQuery }}</p>
-  </div>
+    <v-btn color="primary" prepend-icon="mdi-magnify" rounded="lg" type="submit"> 검색 </v-btn>
+    <span class="test-search__count text-caption text-medium-emphasis">
+      검색 대상 {{ movieData.length }}편
+    </span>
+  </v-form>
 </template>
+
 <script>
-  export default {
-    name: 'TestSearch',
-    props: {
-      movieData: {
-        type: Array,
-        required: true,
-      },
+export default {
+  name: 'TestSearch',
+  // 검색 목록은 부모가 관리하고, 이 컴포넌트는 입력값만 관리한다.
+  props: {
+    movieData: {
+      type: Array,
+      required: true,
     },
-    emits: ['search-movie'],
-    data() {
-      return {
-        searchQuery: '',
-      }
+  },
+  emits: ['search-movie'],
+  // 입력 상태를 컴포넌트 내부에 두어 검색어 입력과 제출을 분리한다.
+  data() {
+    return {
+      searchQuery: '',
+    }
+  },
+  methods: {
+    searchMovies() {
+      // form submit은 검색 버튼과 Enter 키 모두에서 호출되며 정리된 검색어를 부모에 전달한다.
+      this.$emit('search-movie', this.searchQuery.trim())
     },
-    watch: {
-      searchQuery(newQuery) {
-        // 검색어가 변경될 때마다 호출되는 로직을 여기에 작성할 수 있습니다.
-
-        const findName = this.movieData.filter(movie => {
-          return movie.title.includes(newQuery)
-        })
-        console.log(findName)
-
-        // const filteredMovies = this.movieData.filter((movie) => {
-        //   return movie.title.includes(newQuery)
-        // })
-        // if (newQuery !== '액션') {
-        //   alert('해당하는 영화가 없습니다')
-        // }
-      },
+    resetSearch() {
+      this.searchQuery = ''
+      // 빈 검색어를 보내 부모가 전체 목록을 다시 표시하도록 한다.
+      this.$emit('search-movie', '')
     },
-  }
+  },
+}
 </script>
-<style>
+
+<style scoped>
+.test-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.test-search__input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.test-search__count {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
   .test-search {
-    display: flex;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    input {
-      padding: 0.5rem;
-      font-size: 1rem;
-    }
-    button {
-      padding: 0.5rem 1rem;
-      font-size: 1rem;
-      cursor: pointer;
-    }
+    align-items: stretch;
+    flex-wrap: wrap;
   }
-  
+
+  .test-search__input {
+    flex-basis: 100%;
+  }
+
+  .test-search__count {
+    align-self: center;
+    margin-left: auto;
+  }
+}
 </style>

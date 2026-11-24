@@ -26,7 +26,7 @@ const movieData = [
     title: '영화제목 3',
     releaseYear: 2021,
     genre: '드라마',
-    textColor: 'color: red',
+    textColor: 'color: #b00020', // 일반 텍스트 대비를 확보하도록 순수 빨강 대신 어두운 빨강을 사용한다.
     likes: 0,
     poster: pol,
   },
