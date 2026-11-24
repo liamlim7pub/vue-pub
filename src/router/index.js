@@ -33,6 +33,26 @@ const router = createRouter({
       name: 'test',
       component: () => import('../views/Test.vue'),
     },
+    {
+      path: '/test-deep',
+      name: 'test-deep',
+      component: () => import('../views/TestDeep.vue'),
+    },
+    {
+      path: '/examples/accordion',
+      name: 'vuetify-accordion',
+      component: () => import('../views/VuetifyAccordionView.vue'),
+    },
+    {
+      path: '/examples/table',
+      name: 'vuetify-table',
+      component: () => import('../views/VuetifyTableView.vue'),
+    },
+    {
+      path: '/examples/form',
+      name: 'vuetify-form',
+      component: () => import('../views/VuetifyFormView.vue'),
+    },
   ],
 })
 

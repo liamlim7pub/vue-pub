@@ -18,6 +18,37 @@ const route = useRoute()
       <v-btn :variant="route.name === 'home' ? 'tonal' : 'text'" to="/" exact> 홈 </v-btn>
       <v-btn :variant="route.name === 'board' ? 'tonal' : 'text'" to="/board"> 게시판 </v-btn>
       <v-btn :variant="route.name === 'test' ? 'tonal' : 'text'" to="/test"> 테스트 </v-btn>
+      <v-btn :variant="route.name === 'test-deep' ? 'tonal' : 'text'" to="/test-deep">
+        :deep()
+      </v-btn>
+      <v-menu>
+        <template #activator="{ props }">
+          <v-btn :variant="route.name?.startsWith('vuetify-') ? 'tonal' : 'text'" v-bind="props">
+            Vuetify 예제
+            <v-icon end icon="mdi-chevron-down" />
+          </v-btn>
+        </template>
+        <v-list density="comfortable">
+          <v-list-item
+            :active="route.name === 'vuetify-accordion'"
+            prepend-icon="mdi-view-agenda-outline"
+            title="아코디언"
+            to="/examples/accordion"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-table'"
+            prepend-icon="mdi-table"
+            title="테이블"
+            to="/examples/table"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-form'"
+            prepend-icon="mdi-form-select"
+            title="입력 폼"
+            to="/examples/form"
+          />
+        </v-list>
+      </v-menu>
     </v-container>
   </v-app-bar>
 </template>
