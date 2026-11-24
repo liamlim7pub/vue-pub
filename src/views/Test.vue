@@ -2,16 +2,9 @@
   <Navbar />
   <Event :text="text[eventTextNum]" />
   {{ eventTextNum }}
-  <Searchbar
-    :movie-data="movieDataTemp"
-    @search-movie="handleSearch($event)"
-  />
+  <Searchbar :movie-data="movieDataTemp" @search-movie="handleSearch($event)" />
   <button @click="showAllMovies">전체보기</button>
-  <Moves 
-    :movie-data="movieDataTemp" 
-    @show-modal="showModal" 
-    @increment-likes="incrementLikes" 
-  />
+  <Moves :movie-data="movieDataTemp" @show-modal="showModal" @increment-likes="incrementLikes" />
   <!-- <h1>영화정보</h1>
   <div v-for="(movie, index) in movieData" :key="index" class="movie-info-container">
     <figure class="movie-poster">
@@ -33,90 +26,63 @@
   />
 </template>
 
-<script>
-  import movieData from '../data/movieData.js'
-  import Navbar from '../components/TestNavbar.vue'
-  import Modal from '../components/TestModal.vue'
-  import Event from '../components/TestEvent.vue'
-  import Moves from '../components/TestMovies.vue'
-  import Searchbar from '../components/TestSearch.vue'
+<script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
+import initialMovieData from '../data/movieData.js'
+import Navbar from '../components/TestNavbar.vue'
+import Modal from '../components/TestModal.vue'
+import Event from '../components/TestEvent.vue'
+import Moves from '../components/TestMovies.vue'
+import Searchbar from '../components/TestSearch.vue'
 
-  export default {
-    name: 'MovieInfo',
-    components: {
-      Navbar: Navbar,
-      Modal: Modal,
-      Event: Event,
-      Moves: Moves,
-      Searchbar: Searchbar,
-    },
-    data() {
-      return {
-        movieData: movieData,
-        movieDataTemp: [...movieData],
-        isModalVisible: false,
-        selectedMovie: null,
-        text: [
-          '이벤트 테스트 1111',
-          '이벤트 테스트 2222',
-          '이벤트 테스트 3333',
-          '이벤트 테스트 4444',
-          '이벤트 테스트 5555',
-        ],
-        eventTextNum: 0,
-        intervalId: null,
-      }
-    },
-    mounted() {
-      console.log('mounted');
-      // 1초마다 이벤트 텍스트를 변경
-      this.interval = setInterval(() => {
-        // this.eventTextNum = (this.eventTextNum + 1) % this.text.length
-        if (this.eventTextNum >= this.text.length - 1) {
-          this.eventTextNum = 0
-        } else {
-          this.eventTextNum += 1
-        }
-      }, 1000)
-    },
-    unmounted() {
-      console.log('unmounted');
-      clearInterval(this.interval)
-    },
-    methods: {
-      // incrementLikes(id) {
-      //   // this.movieData[i].likes++
-        
-      //   this.movieData.find(move => {
-      //     if (move.id === id) {
-      //       move.likes++
-      //     }
-      //   })
-      // },
-      incrementLikes(id) {
-        const movie = this.movieData.find(movie => movie.id === id)
-        if (movie) {
-          movie.likes++
-        }
-      },
-      showModal(id) {
-        this.selectedMovie = this.movieData.find(movie => movie.id === id)
-        this.isModalVisible = true
-      },
-      handleSearch(searchQuery) {
-        // 영화 제목이 searchQuery를 포함하는 경우에만 필터링된 데이터를 movieDataTemp에 저장
-        this.movieDataTemp = this.movieData.filter((movie) => {
-          return movie.title.includes(searchQuery)
-        })
-      },
-      showAllMovies() {
-        this.movieDataTemp = [...this.movieData]
-      }
-    }
-  }
+// <script setup>에서는 파일명 대신 지정할 컴포넌트 이름만 defineOptions로 설정한다.
+defineOptions({ name: 'MovieInfo' })
+
+// Options API의 data() 대신 ref()로 상태를 만들며 템플릿에서는 .value 없이 접근한다.
+const movieData = ref([...initialMovieData])
+const movieDataTemp = ref([...movieData.value])
+const isModalVisible = ref(false)
+const selectedMovie = ref(null)
+const text = [
+  '이벤트 테스트 1111',
+  '이벤트 테스트 2222',
+  '이벤트 테스트 3333',
+  '이벤트 테스트 4444',
+  '이벤트 테스트 5555',
+]
+const eventTextNum = ref(0)
+
+// mounted/unmounted 옵션을 Composition API 생명주기 훅으로 바꿔 타이머를 안전하게 관리한다.
+let intervalId
+
+onMounted(() => {
+  intervalId = setInterval(() => {
+    eventTextNum.value = (eventTextNum.value + 1) % text.length
+  }, 1000)
+})
+
+onUnmounted(() => {
+  clearInterval(intervalId)
+})
+
+function incrementLikes(id) {
+  const movie = movieData.value.find((item) => item.id === id)
+  if (movie) movie.likes++
+}
+
+function showModal(id) {
+  selectedMovie.value = movieData.value.find((movie) => movie.id === id) ?? null
+  isModalVisible.value = selectedMovie.value !== null
+}
+
+function handleSearch(searchQuery) {
+  // 검색 결과만 별도 반응형 배열에 저장해 원본 영화 목록을 보존한다.
+  movieDataTemp.value = movieData.value.filter((movie) => movie.title.includes(searchQuery))
+}
+
+function showAllMovies() {
+  movieDataTemp.value = [...movieData.value]
+}
 </script>
 
-<style>
-
-
-</style>
+<style></style>
