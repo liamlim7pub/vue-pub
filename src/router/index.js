@@ -39,6 +39,41 @@ const router = createRouter({
       component: () => import('../views/TestDeep.vue'),
     },
     {
+      path: '/examples/aria',
+      name: 'vuetify-aria',
+      component: () => import('../views/AriaGuideView.vue'),
+    },
+    {
+      path: '/examples/native-html',
+      name: 'vuetify-native-html',
+      component: () => import('../views/NativeHtmlGuideView.vue'),
+    },
+    {
+      path: '/examples/patterns',
+      name: 'vuetify-patterns',
+      component: () => import('../views/PracticalPatternsView.vue'),
+    },
+    {
+      path: '/examples/list-workflow/step-1',
+      name: 'vuetify-list-workflow-step-1',
+      component: () => import('../views/ListWorkflowStep1View.vue'),
+    },
+    {
+      path: '/examples/list-workflow/step-2',
+      name: 'vuetify-list-workflow-step-2',
+      component: () => import('../views/ListWorkflowStep2View.vue'),
+    },
+    {
+      path: '/examples/list-workflow/step-3',
+      name: 'vuetify-list-workflow-step-3',
+      component: () => import('../views/ListWorkflowStep3View.vue'),
+    },
+    {
+      path: '/examples/list-workflow/step-4',
+      name: 'vuetify-list-workflow-step-4',
+      component: () => import('../views/ListWorkflowStep4View.vue'),
+    },
+    {
       path: '/examples/accordion',
       name: 'vuetify-accordion',
       component: () => import('../views/VuetifyAccordionView.vue'),

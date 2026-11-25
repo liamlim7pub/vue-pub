@@ -30,6 +30,30 @@ const route = useRoute()
         </template>
         <v-list density="comfortable">
           <v-list-item
+            :active="route.name === 'vuetify-native-html'"
+            prepend-icon="mdi-language-html5"
+            title="네이티브 HTML"
+            to="/examples/native-html"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-aria'"
+            prepend-icon="mdi-human"
+            title="ARIA 접근성"
+            to="/examples/aria"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-patterns'"
+            prepend-icon="mdi-view-grid-outline"
+            title="실무 패턴 모음"
+            to="/examples/patterns"
+          />
+          <v-list-item
+            :active="route.name?.startsWith('vuetify-list-workflow-')"
+            prepend-icon="mdi-format-list-bulleted"
+            title="목록 화면 단계별 제작"
+            to="/examples/list-workflow/step-1"
+          />
+          <v-list-item
             :active="route.name === 'vuetify-accordion'"
             prepend-icon="mdi-view-agenda-outline"
             title="아코디언"
