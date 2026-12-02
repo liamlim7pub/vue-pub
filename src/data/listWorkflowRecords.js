@@ -450,4 +450,59 @@ const additionalRecords = [
   },
 ]
 
-export default [...records, ...additionalRecords]
+// 여러 예시에서 공통으로 사용할 기본 40건 목록을 한 번만 합친다.
+// 기존 화면은 이 기본 목록을 그대로 사용하므로, 아래 파생 데이터가 원본 화면을 바꾸지 않는다.
+const allRequestRecords = [...records, ...additionalRecords]
+
+// 유형 1: 조건에 맞는 데이터만 추출한다.
+// filter()는 새로운 배열을 만들지만 배열 안의 각 객체는 원본 객체를 참조한다.
+// 따라서 이 결과의 객체를 직접 수정하면 원본에도 영향이 갈 수 있다.
+export const completedRequestRecords = allRequestRecords.filter(
+  (record) => record.status === '완료',
+)
+
+// 부서별 화면처럼 기준 하나로 원하는 데이터만 뽑을 수도 있다.
+export const productTeamRequestRecords = allRequestRecords.filter(
+  (record) => record.department === '제품팀',
+)
+
+// 유형 2: 일부 데이터만 추출한 뒤 필요한 필드만 골라 새로운 데이터 모양을 만든다.
+// map() 안에서 새 객체를 반환하므로 원본 객체와 분리되며, 지정하지 않은 필드는 결과에서 빠진다.
+export const requestSummaryRecords = allRequestRecords
+  .filter((record) => record.status !== '완료')
+  .map(({ id, requestNo, title, status }) => ({
+    id,
+    requestNo,
+    title,
+    status,
+  }))
+
+// 유형 3: 원본의 모든 필드는 유지하고, 화면에 필요한 파생 필드만 추가한다.
+// spread 문법으로 얕은 복사본을 만든 뒤 새 값을 추가하므로 원본 객체는 변경되지 않는다.
+export const requestRecordsWithDisplayData = allRequestRecords.map((record) => ({
+  ...record,
+  requestedDate: record.requestedAt.slice(0, 10),
+  titleLength: record.title.length,
+}))
+
+// 유형 4: 기본 데이터 일부로 비슷하지만 값이 다른 시나리오 데이터를 만든다.
+// 새 id와 요청 번호를 부여해 기본 데이터와 함께 화면에 렌더링해도 key가 겹치지 않게 한다.
+// 몇몇 필드만 덮어쓰고 나머지 정보는 원본에서 복사하므로, 유사한 테스트 케이스를 빠르게 만들 수 있다.
+const scenarioStatuses = ['검토 중', '진행 중', '대기', '완료', '검토 중']
+const scenarioOwners = ['서연', '지훈', '하늘', '민지', '도윤']
+
+export const reviewScenarioRecords = allRequestRecords.slice(0, 5).map((record, index) => ({
+  ...record,
+  id: record.id + 1000,
+  requestNo: `DEMO-${String(index + 1).padStart(3, '0')}`,
+  status: scenarioStatuses[index],
+  owner: scenarioOwners[index],
+  description: `[시나리오 데이터] ${record.description}`,
+}))
+
+// 유형 5: 기본 목록과 파생 시나리오를 합친다.
+// 두 쪽에 겹치지 않는 id를 부여했기 때문에 Vue의 v-for :key로 안전하게 사용할 수 있다.
+export const requestRecordsWithScenarios = [...allRequestRecords, ...reviewScenarioRecords]
+
+// 기본 export는 기존 화면과의 호환성을 위해 원래의 40건 목록으로 유지한다.
+export default allRequestRecords
