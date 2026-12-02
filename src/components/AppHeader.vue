@@ -48,6 +48,18 @@ const route = useRoute()
             to="/examples/patterns"
           />
           <v-list-item
+            :active="route.name === 'vuetify-board-list-toggle'"
+            prepend-icon="mdi-format-list-bulleted"
+            title="게시판 목록 표시 제어"
+            to="/examples/board-list-toggle"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-board-list-preview'"
+            prepend-icon="mdi-view-list-outline"
+            title="게시판 목록 퍼블 미리보기"
+            to="/examples/board-list-preview"
+          />
+          <v-list-item
             :active="route.name?.startsWith('vuetify-list-workflow-')"
             prepend-icon="mdi-format-list-bulleted"
             title="목록 화면 단계별 제작"

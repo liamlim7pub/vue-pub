@@ -54,6 +54,16 @@ const router = createRouter({
       component: () => import('../views/PracticalPatternsView.vue'),
     },
     {
+      path: '/examples/board-list-toggle',
+      name: 'vuetify-board-list-toggle',
+      component: () => import('../views/BoardListToggleExampleView.vue'),
+    },
+    {
+      path: '/examples/board-list-preview',
+      name: 'vuetify-board-list-preview',
+      component: () => import('../views/BoardListTogglePreviewView.vue'),
+    },
+    {
       path: '/examples/list-workflow/step-1',
       name: 'vuetify-list-workflow-step-1',
       component: () => import('../views/ListWorkflowStep1View.vue'),
