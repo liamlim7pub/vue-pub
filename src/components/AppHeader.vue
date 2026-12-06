@@ -60,6 +60,24 @@ const route = useRoute()
             to="/examples/board-list-preview"
           />
           <v-list-item
+            :active="route.name === 'vuetify-board-list-preview-test'"
+            prepend-icon="mdi-flask-outline"
+            title="게시판 목록 computed 실험"
+            to="/examples/board-list-preview-test"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-board-list-preview-test-2'"
+            prepend-icon="mdi-flask-outline"
+            title="게시판 목록 실험 2"
+            to="/examples/board-list-preview-test-2"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-board-list-preview-test-3'"
+            prepend-icon="mdi-flask-outline"
+            title="게시판 목록 실험 3"
+            to="/examples/board-list-preview-test-3"
+          />
+          <v-list-item
             :active="route.name?.startsWith('vuetify-list-workflow-')"
             prepend-icon="mdi-format-list-bulleted"
             title="목록 화면 단계별 제작"
