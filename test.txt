@@ -1,0 +1,131 @@
+
+<script setup lang="ts">
+type Position = 'inline' | 'bottom'
+
+withDefaults(
+defineProps<{
+position?: Position
+}>(),
+{
+position: 'inline',
+},
+)
+</script>
+
+<template>
+<div class="action-bar" :class="action-bar--${position}"&gt; &lt;div v-if="$slots.left" class="action-bar__group action-bar__group--left">
+<slot name="left" />
+</div>
+
+<div v-if="$slots.right" class="action-bar__group action-bar__group--right">
+<slot name="right" />
+</div>
+</div>
+</template>
+
+<style scoped>
+.action-bar {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.action-bar--inline {
+margin-top: 16px;
+}
+
+.action-bar--bottom {
+margin-top: 32px;
+}
+
+.action-bar__group {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.action-bar__group--right {
+margin-left: auto;
+}
+</style>
+
+
+<!-- 왼쪽 배치 -->
+<ActionBar position="inline">
+<template #left>
+<v-btn variant="tonal">등록</v-btn>
+</template>
+</ActionBar>
+
+<!-- 오른쪽 배치 -->
+<ActionBar position="inline">
+<template #right>
+<v-btn variant="outlined">초기화</v-btn>
+<v-btn color="primary">검색</v-btn>
+</template>
+</ActionBar>
+
+<!-- 하단 양쪽 배치 -->
+<ActionBar position="bottom">
+<template #left>
+<v-btn variant="text">목록</v-btn>
+</template>
+<template #right>
+<v-btn variant="outlined">취소</v-btn>
+<v-btn color="primary">저장</v-btn>
+</template>
+</ActionBar>
+
+
+-----------------
+
+<script setup>
+defineProps({
+position: {
+type: String,
+default: 'inline',
+validator: (value) => ['inline', 'bottom'].includes(value),
+},
+})
+</script>
+
+<template>
+<div class="action-bar" :class="action-bar--${position}"&gt; &lt;div v-if="$slots.left" class="action-bar__group action-bar__group--left">
+<slot name="left" />
+</div>
+
+<div v-if="$slots.right" class="action-bar__group action-bar__group--right">
+<slot name="right" />
+</div>
+</div>
+</template>
+
+<style scoped>
+.action-bar {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.action-bar--inline {
+margin-top: 16px;
+}
+
+.action-bar--bottom {
+margin-top: 32px;
+}
+
+.action-bar__group {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.action-bar__group--right {
+margin-left: auto;
+}
+</style>
