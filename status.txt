@@ -1,0 +1,13 @@
+const items = ref([...TASK_LIST_ITEMS])
+
+const statusTextMap = {
+pending: '미진행',
+progress: '진행중',
+done: '종료',
+}
+
+const getStatusText = (status) => statusTextMap[status] ?? status
+
+{{ getStatusText(item.status) }}
+
+
