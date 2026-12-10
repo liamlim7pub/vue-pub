@@ -1,10 +1,11 @@
 <script setup>
 import { computed, nextTick, reactive, ref, watch } from 'vue'
-import { libraryCatalog as catalog } from '../../data/treeSearchTableCatalogs.js'
+import { libraryItems, libraryTreeItems } from '../../data/treeSearchTableCatalogsSeparated.js'
 
 // 이 파일은 TreeSearchTableContent 같은 공통 화면을 불러오지 않고,
 // 공통 자료 탭에 필요한 상태와 화면을 직접 구현한 독립 컴포넌트입니다.
 // 두 탭의 기능을 함께 바꿀 때는 RequestsTabContent.vue도 같은 기준으로 수정해야 합니다.
+// 분류 트리와 검색 자료는 별도 배열에서 가져오며, rootId는 트리 루트의 id와 같아야 합니다.
 const props = defineProps({
   active: {
     type: Boolean,
@@ -12,11 +13,14 @@ const props = defineProps({
   },
 })
 
+const catalogLabel = '공통 자료'
+const rootId = 'library-all'
+
 const isPickerOpen = ref(false)
 const statusMessage = ref('')
 // 이 컴포넌트가 자체 상태를 소유하므로 운영 요청 탭의 목록과 섞이지 않습니다.
 const tabState = reactive({
-  activatedTreeIds: [catalog.rootId],
+  activatedTreeIds: [rootId],
   categoryId: null,
   searchQuery: '',
   searchMenuOpen: false,
@@ -29,7 +33,7 @@ const searchResults = computed(() => {
   const query = tabState.searchQuery.trim().toLocaleLowerCase('ko-KR')
   if (!query) return []
 
-  return catalog.items.filter((item) => {
+  return libraryItems.filter((item) => {
     const matchesCategory = !tabState.categoryId || item.categoryId === tabState.categoryId
     const matchesQuery = `${item.title} ${item.category} ${item.summary}`
       .toLocaleLowerCase('ko-KR')
@@ -41,7 +45,7 @@ const searchResults = computed(() => {
 
 // 팝업 목록도 현재 분류에 맞춥니다. 추가 여부는 버튼을 비활성화해 표시합니다.
 const popupItems = computed(() =>
-  catalog.items.filter((item) => !tabState.categoryId || item.categoryId === tabState.categoryId),
+  libraryItems.filter((item) => !tabState.categoryId || item.categoryId === tabState.categoryId),
 )
 
 function clearStatusMessage() {
@@ -54,8 +58,8 @@ watch(() => props.active, clearStatusMessage)
 function updateTreeSelection(activatedTreeIds) {
   // 트리에서 받은 마지막 id를 현재 분류로 사용합니다.
   // 루트 id는 전체 분류를 뜻하므로 categoryId를 null로 둡니다.
-  const selectedId = activatedTreeIds[activatedTreeIds.length - 1] ?? catalog.rootId
-  const isRootSelected = selectedId === catalog.rootId
+  const selectedId = activatedTreeIds[activatedTreeIds.length - 1] ?? rootId
+  const isRootSelected = selectedId === rootId
 
   tabState.activatedTreeIds = [selectedId]
   tabState.categoryId = isRootSelected ? null : selectedId
@@ -98,14 +102,14 @@ function isItemAdded(itemId) {
 <template>
   <div class="workspace">
     <!-- 1. 왼쪽 트리에서 분류를 고르면 검색과 팝업의 범위가 함께 바뀝니다. -->
-    <nav :aria-label="`${catalog.label} 메뉴 트리`" class="tree-panel">
+    <nav :aria-label="`${catalogLabel} 메뉴 트리`" class="tree-panel">
       <h2 class="panel-title">분류</h2>
       <v-treeview
         :activated="tabState.activatedTreeIds"
         activatable
         class="catalog-tree"
         density="compact"
-        :items="catalog.treeItems"
+        :items="libraryTreeItems"
         item-children="children"
         item-title="title"
         item-value="id"
@@ -167,7 +171,7 @@ function isItemAdded(itemId) {
           <v-card rounded="xl">
             <v-card-text class="picker-content">
               <h2 id="picker-dialog-title" class="text-h6 font-weight-bold">
-                {{ catalog.label }}에서 항목 선택
+                {{ catalogLabel }}에서 항목 선택
               </h2>
               <p class="text-body-2 text-medium-emphasis">
                 선택한 항목은 현재 탭의 테이블 목록에 추가됩니다.
