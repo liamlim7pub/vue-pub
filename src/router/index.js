@@ -128,6 +128,11 @@ const router = createRouter({
       name: 'vuetify-form-field-layout',
       component: () => import('../views/PageFormFieldLayoutView.vue'),
     },
+    {
+      path: '/examples/content-guide',
+      name: 'vuetify-content-guide',
+      component: () => import('../views/PageContentGuideView.vue'),
+    },
   ],
 })
 

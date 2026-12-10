@@ -119,6 +119,12 @@ const route = useRoute()
             title="폼 필드 레이아웃"
             to="/examples/form-field-layout"
           />
+          <v-list-item
+            :active="route.name === 'vuetify-content-guide'"
+            prepend-icon="mdi-text-box-check-outline"
+            title="콘텐츠 안내 페이지"
+            to="/examples/content-guide"
+          />
         </v-list>
       </v-menu>
     </v-container>
