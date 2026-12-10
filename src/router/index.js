@@ -133,6 +133,11 @@ const router = createRouter({
       name: 'vuetify-content-guide',
       component: () => import('../views/PageContentGuideView.vue'),
     },
+    {
+      path: '/examples/tree-search-table',
+      name: 'vuetify-tree-search-table',
+      component: () => import('../views/PageTreeSearchTableView.vue'),
+    },
   ],
 })
 
