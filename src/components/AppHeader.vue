@@ -131,6 +131,12 @@ const route = useRoute()
             title="트리 검색 목록"
             to="/examples/tree-search-table"
           />
+          <v-list-item
+            :active="route.name === 'vuetify-tree-search-table-2'"
+            prepend-icon="mdi-file-tree-outline"
+            title="트리 검색 목록 2"
+            to="/examples/tree-search-table-2"
+          />
         </v-list>
       </v-menu>
     </v-container>

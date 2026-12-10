@@ -138,6 +138,11 @@ const router = createRouter({
       name: 'vuetify-tree-search-table',
       component: () => import('../views/PageTreeSearchTableView.vue'),
     },
+    {
+      path: '/examples/tree-search-table-2',
+      name: 'vuetify-tree-search-table-2',
+      component: () => import('../views/PageTreeSearchTableView2.vue'),
+    },
   ],
 })
 
