@@ -2,6 +2,9 @@
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { requestsCatalog as catalog } from '../../data/treeSearchTableCatalogs.js'
 
+// 이 파일은 TreeSearchTableContent 같은 공통 화면을 불러오지 않고,
+// 운영 요청 탭에 필요한 상태와 화면을 직접 구현한 독립 컴포넌트입니다.
+// 두 탭의 기능을 함께 바꿀 때는 LibraryTabContent.vue도 같은 기준으로 수정해야 합니다.
 const props = defineProps({
   active: {
     type: Boolean,
@@ -11,6 +14,7 @@ const props = defineProps({
 
 const isPickerOpen = ref(false)
 const statusMessage = ref('')
+// 이 컴포넌트가 자체 상태를 소유하므로 공통 자료 탭의 목록과 섞이지 않습니다.
 const tabState = reactive({
   activatedTreeIds: [catalog.rootId],
   categoryId: null,
@@ -20,6 +24,7 @@ const tabState = reactive({
   selectedIds: [],
 })
 
+// 검색어와 트리에서 고른 분류로 데이터를 좁히고, 이미 추가된 행은 다시 보여 주지 않습니다.
 const searchResults = computed(() => {
   const query = tabState.searchQuery.trim().toLocaleLowerCase('ko-KR')
   if (!query) return []
@@ -34,6 +39,7 @@ const searchResults = computed(() => {
   })
 })
 
+// 팝업 목록도 현재 분류에 맞춥니다. 추가 여부는 버튼을 비활성화해 표시합니다.
 const popupItems = computed(() =>
   catalog.items.filter((item) => !tabState.categoryId || item.categoryId === tabState.categoryId),
 )
@@ -42,9 +48,12 @@ function clearStatusMessage() {
   statusMessage.value = ''
 }
 
+// 탭을 벗어나거나 다시 들어올 때 안내 메시지만 지웁니다. 목록이나 검색 상태는 보존합니다.
 watch(() => props.active, clearStatusMessage)
 
 function updateTreeSelection(activatedTreeIds) {
+  // 트리에서 받은 마지막 id를 현재 분류로 사용합니다.
+  // 루트 id는 전체 분류를 뜻하므로 categoryId를 null로 둡니다.
   const selectedId = activatedTreeIds[activatedTreeIds.length - 1] ?? catalog.rootId
   const isRootSelected = selectedId === catalog.rootId
 
@@ -53,6 +62,7 @@ function updateTreeSelection(activatedTreeIds) {
 }
 
 function addItem(item) {
+  // 검색과 팝업이 같은 함수를 사용합니다. 이곳의 중복 검사도 반드시 유지해야 합니다.
   if (tabState.rows.some((row) => row.id === item.id)) return
 
   tabState.rows.push(item)
@@ -63,12 +73,14 @@ function addSearchResult(item) {
   if (!item || typeof item !== 'object') return
 
   addItem(item)
+  // 자동완성 선택 이벤트가 끝난 다음 검색어를 비워 선택한 제목이 입력란에 남지 않게 합니다.
   nextTick(() => {
     tabState.searchQuery = ''
   })
 }
 
 function deleteSelectedRows() {
+  // 체크박스가 저장한 id만 제거하고, 삭제 뒤에는 선택 상태도 초기화합니다.
   const selectedIds = new Set(tabState.selectedIds)
   const deletedCount = selectedIds.size
   if (!deletedCount) return
@@ -85,6 +97,7 @@ function isItemAdded(itemId) {
 
 <template>
   <div class="workspace">
+    <!-- 1. 왼쪽 트리에서 분류를 고르면 검색과 팝업의 범위가 함께 바뀝니다. -->
     <nav :aria-label="`${catalog.label} 메뉴 트리`" class="tree-panel">
       <h2 class="panel-title">분류</h2>
       <v-treeview
@@ -102,6 +115,7 @@ function isItemAdded(itemId) {
     </nav>
 
     <section aria-label="항목 검색과 선택 목록" class="results-panel">
+      <!-- 2. 선택 행 삭제, 자동완성 검색, 전체 항목 팝업을 한 도구 모음에 둡니다. -->
       <div class="toolbar">
         <v-btn
           color="error"
@@ -114,6 +128,7 @@ function isItemAdded(itemId) {
           선택 항목 삭제
         </v-btn>
 
+        <!-- 선택한 항목은 테이블로만 보내고, 검색어는 다음 검색을 위해 별도로 관리합니다. -->
         <v-autocomplete
           v-model:search="tabState.searchQuery"
           v-model:menu="tabState.searchMenuOpen"
@@ -136,6 +151,7 @@ function isItemAdded(itemId) {
           @update:model-value="addSearchResult"
         />
 
+        <!-- 팝업의 추가 버튼은 검색 결과와 같은 addItem을 호출해 동작을 일관되게 합니다. -->
         <v-dialog v-model="isPickerOpen" aria-labelledby="picker-dialog-title" max-width="640">
           <template #activator="{ props: activatorProps }">
             <v-btn
@@ -190,8 +206,10 @@ function isItemAdded(itemId) {
         </v-dialog>
       </div>
 
+      <!-- 결과 변경 안내는 화면에는 감추되 보조기술에 전달합니다. -->
       <p class="sr-only" aria-live="polite" role="status">{{ statusMessage }}</p>
 
+      <!-- 3. 체크박스로 행을 고른 뒤 상단 삭제 버튼으로 일괄 삭제합니다. -->
       <div class="table-panel">
         <div class="table-heading">
           <h2 class="panel-title">선택 목록</h2>
@@ -201,6 +219,8 @@ function isItemAdded(itemId) {
         </div>
 
         <div class="table-scroll">
+          <!-- caption은 표의 목적을 설명하고, scope는 제목 셀과 데이터의 관계를 알려 줍니다.
+               각 체크박스 값은 selectedIds에 저장되어 삭제할 행을 결정합니다. -->
           <v-table class="selected-table" hover>
             <caption class="sr-only">
               선택한 항목의 이름, 분류, 설명과 수정일 목록
@@ -234,6 +254,7 @@ function isItemAdded(itemId) {
                 <td>{{ item.updatedAt }}</td>
               </tr>
               <tr v-if="tabState.rows.length === 0">
+                <!-- 데이터가 없을 때도 다음 행동을 안내하는 빈 상태 행을 표시합니다. -->
                 <td class="table-empty" colspan="5">
                   검색하거나 팝업에서 항목을 선택하면 이곳에 표시됩니다.
                 </td>
@@ -247,6 +268,7 @@ function isItemAdded(itemId) {
 </template>
 
 <style scoped>
+/* 데스크톱에서는 트리와 목록을 좌우로 배치합니다. */
 .workspace {
   display: grid;
   grid-template-columns: minmax(210px, 270px) minmax(0, 1fr);
@@ -372,6 +394,7 @@ function isItemAdded(itemId) {
 }
 
 @media (max-width: 800px) {
+  /* 태블릿에서는 트리를 위로 옮겨 좁은 화면의 좌우 압박을 줄입니다. */
   .workspace {
     grid-template-columns: 1fr;
   }
@@ -396,6 +419,7 @@ function isItemAdded(itemId) {
 }
 
 @media (max-width: 520px) {
+  /* 휴대폰에서는 작업 버튼과 입력을 한 열로 배치합니다. */
   .results-panel {
     padding: 16px 12px;
   }

@@ -1,3 +1,5 @@
+// 화면에서 사용하는 예시 데이터입니다. 각 항목의 categoryId는 아래 트리 노드 id와 연결됩니다.
+// 트리 id를 바꿀 때는 해당 분류 항목의 categoryId도 함께 바꿔야 분류 필터가 유지됩니다.
 export const libraryCatalog = {
   label: '공통 자료',
   rootId: 'library-all',
