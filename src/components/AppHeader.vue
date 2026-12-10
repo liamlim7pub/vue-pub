@@ -101,6 +101,18 @@ const route = useRoute()
             title="입력 폼"
             to="/examples/form"
           />
+          <v-list-item
+            :active="route.name === 'vuetify-checkbox-selection'"
+            prepend-icon="mdi-checkbox-marked-outline"
+            title="체크박스 선택"
+            to="/examples/checkbox-selection"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-checkbox-basic'"
+            prepend-icon="mdi-checkbox-multiple-marked-outline"
+            title="체크박스 기본"
+            to="/examples/checkbox-basic"
+          />
         </v-list>
       </v-menu>
     </v-container>
