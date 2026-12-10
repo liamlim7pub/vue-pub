@@ -113,6 +113,12 @@ const route = useRoute()
             title="체크박스 기본"
             to="/examples/checkbox-basic"
           />
+          <v-list-item
+            :active="route.name === 'vuetify-form-field-layout'"
+            prepend-icon="mdi-form-textbox"
+            title="폼 필드 레이아웃"
+            to="/examples/form-field-layout"
+          />
         </v-list>
       </v-menu>
     </v-container>

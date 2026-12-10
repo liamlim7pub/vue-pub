@@ -123,6 +123,11 @@ const router = createRouter({
       name: 'vuetify-checkbox-basic',
       component: () => import('../views/PageCheckboxBasicView.vue'),
     },
+    {
+      path: '/examples/form-field-layout',
+      name: 'vuetify-form-field-layout',
+      component: () => import('../views/PageFormFieldLayoutView.vue'),
+    },
   ],
 })
 
