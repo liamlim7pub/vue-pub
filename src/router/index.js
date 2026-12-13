@@ -143,6 +143,16 @@ const router = createRouter({
       name: 'vuetify-tree-search-table-2',
       component: () => import('../views/PageTreeSearchTableView2.vue'),
     },
+    {
+      path: '/examples/meeting-room-roster',
+      name: 'vuetify-meeting-room-roster',
+      component: () => import('../views/PageMeetingRoomRosterView.vue'),
+    },
+    {
+      path: '/examples/meeting-room-roster-2',
+      name: 'vuetify-meeting-room-roster-2',
+      component: () => import('../views/PageMeetingRoomRosterView2.vue'),
+    },
   ],
 })
 

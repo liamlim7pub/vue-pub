@@ -137,6 +137,18 @@ const route = useRoute()
             title="트리 검색 목록 2"
             to="/examples/tree-search-table-2"
           />
+          <v-list-item
+            :active="route.name === 'vuetify-meeting-room-roster'"
+            prepend-icon="mdi-video-account"
+            title="영상회의실·참석자 관리"
+            to="/examples/meeting-room-roster"
+          />
+          <v-list-item
+            :active="route.name === 'vuetify-meeting-room-roster-2'"
+            prepend-icon="mdi-video-account"
+            title="영상회의실·참석자 관리 2"
+            to="/examples/meeting-room-roster-2"
+          />
         </v-list>
       </v-menu>
     </v-container>
