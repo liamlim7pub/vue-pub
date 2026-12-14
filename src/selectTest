@@ -1,0 +1,71 @@
+<!-- ParentPage.vue -->
+<script setup>
+import { ref } from 'vue'
+import TabOnePage from './TabOnePage.vue'
+import TabTwoPage from './TabTwoPage.vue'
+
+const activeTab = ref('one')
+const tabTwoRef = ref(null)
+
+const tabOneItems = [
+  { id: 'n1', label: '공지 알림' },
+  { id: 'n2', label: '일정 알림' }
+]
+
+const tabTwoItems = [
+  { id: 'o1', label: '자동 녹화', recommended: true },
+  { id: 'o2', label: '자막 표시', recommended: true },
+  { id: 'o3', label: '원본 화질 저장', recommended: false }
+]
+
+const tabOneSelected = ref([])
+const tabTwoSelected = ref([])
+
+const selectCurrentAll = () => {
+  if (activeTab.value === 'one') {
+    tabOneSelected.value = tabOneItems.filter((i) => !i.disabled).map((i) => i.id)
+  } else {
+    tabTwoSelected.value = tabTwoItems.filter((i) => !i.disabled).map((i) => i.id)
+  }
+}
+
+const clearCurrentAll = () => {
+  if (activeTab.value === 'one') {
+    tabOneSelected.value = []
+  } else {
+    tabTwoSelected.value = []
+  }
+}
+
+const handleRecommendTabTwo = () => {
+  activeTab.value = 'two'
+  tabTwoRef.value?.applyRecommended()
+}
+</script>
+
+<template>
+  <div>
+    <div>
+      <button type="button" @click="activeTab = 'one'">탭 1 페이지</button>
+      <button type="button" @click="activeTab = 'two'">탭 2 페이지</button>
+    </div>
+
+    <div>
+      <button type="button" @click="selectCurrentAll">현재 탭 전체 선택</button>
+      <button type="button" @click="clearCurrentAll">현재 탭 선택 해제</button>
+      <button type="button" @click="handleRecommendTabTwo">탭 2 권장값 적용</button>
+    </div>
+
+    <TabOnePage
+      v-show="activeTab === 'one'"
+      v-model="tabOneSelected"
+      :items="tabOneItems"
+    />
+    <TabTwoPage
+      v-show="activeTab === 'two'"
+      ref="tabTwoRef"
+      v-model="tabTwoSelected"
+      :items="tabTwoItems"
+    />
+  </div>
+</template>
