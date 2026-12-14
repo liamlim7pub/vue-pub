@@ -1,0 +1,255 @@
+
+
+
+<!-- TabOnePage.vue -->
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue'
+
+const props = defineProps({
+items: {
+type: Array,
+required: true
+}
+})
+
+const selectedIds = defineModel({ type: Array, default: () => [] })
+const selectAllEl = ref(null)
+
+const enabledIds = computed(() =>
+props.items.filter((item) => !item.disabled).map((item) => item.id)
+)
+
+const isAllChecked = computed({
+get() {
+if (enabledIds.value.length === 0) return false
+return enabledIds.value.every((id) => selectedIds.value.includes(id))
+},
+set(checked) {
+if (checked) {
+const disabledSelected = selectedIds.value.filter(
+(id) => !enabledIds.value.includes(id)
+)
+selectedIds.value = Array.from(
+new Set([...disabledSelected, ...enabledIds.value])
+)
+} else {
+selectedIds.value = selectedIds.value.filter(
+(id) => !enabledIds.value.includes(id)
+)
+}
+}
+})
+
+const isIndeterminate = computed(() => {
+const checkedCount = enabledIds.value.filter((id) =>
+selectedIds.value.includes(id)
+).length
+return checkedCount > 0 && checkedCount < enabledIds.value.length
+})
+
+const syncIndeterminate = () => {
+if (selectAllEl.value) {
+selectAllEl.value.indeterminate = isIndeterminate.value
+}
+}
+
+watch(isIndeterminate, syncIndeterminate)
+onMounted(syncIndeterminate)
+</script>
+
+<template>
+<div class="tab-one-page">
+<h3>알림 설정 페이지</h3>
+
+<label>
+<input
+ref="selectAllEl"
+v-model="isAllChecked"
+type="checkbox"
+:disabled="enabledIds.length === 0"
+/>
+<span>알림 전체 선택</span>
+</label>
+
+<ul>
+<li v-for="item in items" :key="item.id">
+<label>
+<input
+v-model="selectedIds"
+type="checkbox"
+:value="item.id"
+:disabled="item.disabled"
+/>
+<span>{{ item.label }}</span>
+</label>
+</li>
+</ul>
+</div>
+</template>
+
+
+
+
+<!-- TabTwoPage.vue -->
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue'
+
+const props = defineProps({
+items: {
+type: Array,
+required: true
+}
+})
+
+const selectedIds = defineModel({ type: Array, default: () => [] })
+const selectAllEl = ref(null)
+
+const enabledIds = computed(() =>
+props.items.filter((item) => !item.disabled).map((item) => item.id)
+)
+
+const isAllChecked = computed({
+get() {
+if (enabledIds.value.length === 0) return false
+return enabledIds.value.every((id) => selectedIds.value.includes(id))
+},
+set(checked) {
+if (checked) {
+const disabledSelected = selectedIds.value.filter(
+(id) => !enabledIds.value.includes(id)
+)
+selectedIds.value = Array.from(
+new Set([...disabledSelected, ...enabledIds.value])
+)
+} else {
+selectedIds.value = selectedIds.value.filter(
+(id) => !enabledIds.value.includes(id)
+)
+}
+}
+})
+
+const isIndeterminate = computed(() => {
+const checkedCount = enabledIds.value.filter((id) =>
+selectedIds.value.includes(id)
+).length
+return checkedCount > 0 && checkedCount < enabledIds.value.length
+})
+
+const syncIndeterminate = () => {
+if (selectAllEl.value) {
+selectAllEl.value.indeterminate = isIndeterminate.value
+}
+}
+
+watch(isIndeterminate, syncIndeterminate)
+onMounted(syncIndeterminate)
+</script>
+
+<template>
+<div class="tab-two-page">
+<h3>회의 옵션 페이지</h3>
+
+<label>
+<input
+ref="selectAllEl"
+v-model="isAllChecked"
+type="checkbox"
+:disabled="enabledIds.length === 0"
+/>
+<span>옵션 전체 선택</span>
+</label>
+
+<ul>
+<li v-for="item in items" :key="item.id">
+<label>
+<input
+v-model="selectedIds"
+type="checkbox"
+:value="item.id"
+:disabled="item.disabled"
+/>
+<span>{{ item.label }}</span>
+</label>
+</li>
+</ul>
+</div>
+</template>
+
+
+
+
+
+
+
+
+<!-- ParentPage.vue -->
+<script setup>
+import { ref } from 'vue'
+import TabOnePage from './TabOnePage.vue'
+import TabTwoPage from './TabTwoPage.vue'
+
+const activeTab = ref('one')
+
+const tabOneItems = [
+{ id: 'n1', label: '공지 알림' },
+{ id: 'n2', label: '일정 알림' }
+]
+
+const tabTwoItems = [
+{ id: 'o1', label: '자동 녹화' },
+{ id: 'o2', label: '자막 표시' },
+{ id: 'o3', label: '원본 화질 저장' }
+]
+
+const tabOneSelected = ref([])
+const tabTwoSelected = ref([])
+
+const handleSave = () => {
+console.log('저장 데이터:', {
+tabOne: tabOneSelected.value,
+tabTwo: tabTwoSelected.value
+})
+}
+</script>
+
+<template>
+<div>
+<div role="tablist">
+<button
+type="button"
+role="tab"
+:aria-selected="activeTab === 'one'"
+@click="activeTab = 'one'"
+>
+탭 1 ({{ tabOneSelected.length }})
+</button>
+<button
+type="button"
+role="tab"
+:aria-selected="activeTab === 'two'"
+@click="activeTab = 'two'"
+>
+탭 2 ({{ tabTwoSelected.length }})
+</button>
+</div>
+
+<TabOnePage
+v-show="activeTab === 'one'"
+v-model="tabOneSelected"
+:items="tabOneItems"
+/>
+<TabTwoPage
+v-show="activeTab === 'two'"
+v-model="tabTwoSelected"
+:items="tabTwoItems"
+/>
+
+<div>
+<button type="button" @click="handleSave">저장</button>
+</div>
+</div>
+</template>
+
+
+
