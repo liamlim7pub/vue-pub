@@ -102,6 +102,12 @@ const route = useRoute()
             to="/examples/form"
           />
           <v-list-item
+            :active="route.name === 'vuetify-search-form'"
+            prepend-icon="mdi-magnify"
+            title="검색 자동완성"
+            to="/examples/search-form"
+          />
+          <v-list-item
             :active="route.name === 'vuetify-checkbox-selection'"
             prepend-icon="mdi-checkbox-marked-outline"
             title="체크박스 선택"
