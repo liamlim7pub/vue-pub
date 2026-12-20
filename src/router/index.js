@@ -5,6 +5,10 @@ const router = createRouter({
   routes: [
     { path: '/', component: () => import('../views/index.vue') },
     { path: '/modal', component: () => import('../views/AttendanceModalView.vue') },
+    {
+      path: '/componentized',
+      component: () => import('../views/ComponentizedAttendanceView.vue'),
+    },
   ],
 })
 
