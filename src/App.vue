@@ -1,14 +1,18 @@
 <script setup>
 import { RouterView } from 'vue-router'
-import AppHeader from './components/AppHeader.vue'
 </script>
 
 <template>
   <v-app>
-    <AppHeader />
-
-    <v-main>
+    <v-main class="app-main">
       <RouterView />
     </v-main>
   </v-app>
 </template>
+
+<style scoped>
+.app-main {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+</style>
