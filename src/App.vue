@@ -11,8 +11,8 @@ import { RouterView } from 'vue-router'
 </template>
 
 <style scoped>
-.app-main {
+/* .app-main {
   min-height: 100vh;
   min-height: 100dvh;
-}
+} */
 </style>

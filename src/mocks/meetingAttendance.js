@@ -16,4 +16,4 @@ export const MOCK_MEETING_PHONE_NUMBERS = [
   { country: '중국', code: '86', number: '111 1111 1111', free: false },
 ]
 
-export const MOCK_FIXED_SELECT_OPTIONS = ['옵션 1', '옵션 2', '옵션 3']
+export const MOCK_LANGUAGE_OPTIONS = ['한국어', 'English', '日本語', '中文']

@@ -6,18 +6,18 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
+/* html {
   overflow-y: hidden;
-}
+} */
 
 body {
-  margin: 0;
+  /* margin: 0;
   min-width: 320px;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100vh; */
+  /* min-height: 100dvh; */
 }
 
 #app {
-  min-height: 100vh;
-  min-height: 100dvh;
+  /* min-height: 100vh; */
+  /* min-height: 100dvh; */
 }

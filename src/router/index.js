@@ -9,6 +9,12 @@ const router = createRouter({
       path: '/componentized',
       component: () => import('../views/ComponentizedAttendanceView.vue'),
     },
+    {
+      path: '/content-layout',
+      component: () => import('../views/AttendanceContentLayoutView.vue'),
+    },
+    { path: '/login', component: () => import('../views/LoginView.vue') },
+    { path: '/new-password', component: () => import('../views/NewPasswordView.vue') },
   ],
 })
 
