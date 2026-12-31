@@ -1,0 +1,61 @@
+<script setup>
+import { ref, computed } from 'vue';
+import { FAQ_MOCK_DATA } from '../mock/faqMock';
+
+const searchInput = ref('');
+const appliedKeyword = ref('');
+const faqList = ref(Array.isArray(FAQ_MOCK_DATA) ? FAQ_MOCK_DATA : []);
+
+const resultList = computed(() => {
+  const keyword = (appliedKeyword.value ?? '').trim().toLowerCase();
+  if (!keyword) return faqList.value;
+
+  return faqList.value.filter(
+    (item) =>
+      item.question?.toLowerCase().includes(keyword) ||
+      item.answer?.toLowerCase().includes(keyword)
+  );
+});
+
+const handleSearch = () => {
+  appliedKeyword.value = (searchInput.value ?? '').trim();
+};
+</script>
+
+<template>
+  <section class="faq-search-page">
+    <form class="search-box" @submit.prevent="handleSearch">
+      <v-text-field
+        v-model="searchInput"
+        label="검색어 입력"
+        variant="outlined"
+        density="compact"
+        hide-details
+      />
+      <v-btn type="submit" color="primary" height="40">검색</v-btn>
+    </form>
+
+    <v-expansion-panels v-if="resultList.length > 0" variant="accordion" class="mt-4">
+      <v-expansion-panel v-for="item in resultList" :key="item.id">
+        <v-expansion-panel-title>{{ item.question }}</v-expansion-panel-title>
+        <v-expansion-panel-text>{{ item.answer }}</v-expansion-panel-text>
+      </v-expansion-panel>
+    </v-expansion-panels>
+
+    <p v-else class="empty-msg">검색 결과가 없습니다.</p>
+  </section>
+</template>
+
+<style scoped>
+.search-box {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.empty-msg {
+  margin-top: 24px;
+  text-align: center;
+  color: #757575;
+}
+</style>
