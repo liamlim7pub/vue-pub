@@ -3,7 +3,11 @@ import { ref, computed, watch } from 'vue';
 import { FAQ_MOCK_DATA, FAQ_CATEGORY_MAP } from '../mock/faqMock';
 
 const activeTab = ref('ALL');
-const searchQuery = ref('');
+
+// 입력 중인 값 vs 실제 적용된 검색어
+const searchInput = ref('');
+const appliedKeyword = ref('');
+
 const openedIds = ref([]);
 const faqList = ref(Array.isArray(FAQ_MOCK_DATA) ? FAQ_MOCK_DATA : []);
 
@@ -11,7 +15,7 @@ const currentPage = ref(1);
 const itemsPerPage = 5;
 
 const filteredFaqList = computed(() => {
-  const keyword = searchQuery.value.trim().toLowerCase();
+  const keyword = (appliedKeyword.value ?? '').trim().toLowerCase();
 
   return faqList.value.filter((item) => {
     const matchTab =
@@ -43,12 +47,26 @@ const pagedFaqList = computed(() => {
   return filteredFaqList.value.slice(start, start + itemsPerPage);
 });
 
-const resetListState = () => {
+// 엔터 또는 검색 버튼 클릭 시 실행
+const handleSearch = () => {
+  appliedKeyword.value = (searchInput.value ?? '').trim();
   currentPage.value = 1;
   openedIds.value = [];
 };
 
-watch([activeTab, searchQuery], resetListState);
+// 입력창 클리어 시 전체 목록으로 복귀
+const handleClear = () => {
+  searchInput.value = '';
+  appliedKeyword.value = '';
+  currentPage.value = 1;
+  openedIds.value = [];
+};
+
+watch(activeTab, () => {
+  currentPage.value = 1;
+  openedIds.value = [];
+});
+
 watch(currentPage, () => {
   openedIds.value = [];
 });
@@ -64,18 +82,30 @@ watch(currentPage, () => {
       <v-tab value="DD">D분류</v-tab>
     </v-tabs>
 
-    <!-- 검색 입력 영역 -->
+    <!-- 검색 입력 + 엔터/버튼 실행 -->
     <div class="faq-toolbar">
-      <v-text-field
-        v-model="searchQuery"
-        class="faq-search"
-        label="질문 또는 답변 검색"
-        prepend-inner-icon="mdi-magnify"
-        variant="outlined"
-        density="compact"
-        hide-details
-        clearable
-      />
+      <form class="faq-search-form" @submit.prevent="handleSearch">
+        <v-text-field
+          v-model="searchInput"
+          class="faq-search"
+          label="질문 또는 답변 검색"
+          prepend-inner-icon="mdi-magnify"
+          variant="outlined"
+          density="compact"
+          hide-details
+          clearable
+          @click:clear="handleClear"
+        />
+        <v-btn
+          type="submit"
+          color="primary"
+          variant="flat"
+          height="40"
+        >
+          검색
+        </v-btn>
+      </form>
+
       <span class="faq-result-count">
         총 <strong>{{ filteredFaqList.length }}</strong>건
       </span>
@@ -114,7 +144,7 @@ watch(currentPage, () => {
     </v-expansion-panels>
 
     <div v-else class="faq-empty">
-      {{ searchQuery ? '검색 결과가 없습니다.' : '등록된 FAQ가 없습니다.' }}
+      {{ appliedKeyword ? '검색 결과가 없습니다.' : '등록된 FAQ가 없습니다.' }}
     </div>
 
     <div class="faq-pagination">
@@ -141,8 +171,16 @@ watch(currentPage, () => {
   margin-top: 14px;
 }
 
+.faq-search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 460px;
+}
+
 .faq-search {
-  max-width: 360px;
+  flex: 1;
 }
 
 .faq-result-count {
